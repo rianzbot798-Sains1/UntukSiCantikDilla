@@ -1,0 +1,157 @@
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  overflow: hidden;
+}
+
+/* Efek bintang */
+.stars {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.2; transform: scale(0.8);}
+  to { opacity: 1; transform: scale(1.2);}
+}
+
+/* Kontrol musik */
+.music-controls {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(255,255,255,0.8);
+  padding: 10px 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.music-controls select, .music-controls button {
+  padding: 5px 8px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Kartu utama */
+.card {
+  position: relative;
+  background: #fff;
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  text-align: center;
+  width: 320px;
+  animation: fadeIn 1.5s ease;
+  z-index: 2;
+}
+
+h2 {
+  color: #444;
+  margin-bottom: 30px;
+  font-size: 22px;
+}
+
+.btns {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  position: relative;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.yes {
+  background: #ff6b81;
+  color: white;
+  box-shadow: 0 4px 12px rgba(255,107,129,0.5);
+}
+
+.no {
+  background: #ccc;
+  color: #333;
+  position: relative; /* awalnya normal, biar sejajar */
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+/* Panda animasi */
+.panda {
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 100px;
+  background: url('https://i.ibb.co/2nqq6PQ/panda.png') no-repeat center/contain;
+  animation: sway 3s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0% { transform: translateX(-50%) rotate(-5deg);}
+  50% { transform: translateX(-50%) rotate(5deg);}
+  100% { transform: translateX(-50%) rotate(-5deg);}
+}
+
+/* Halaman kedua */
+.second-page {
+  display: none;
+  text-align: center;
+  font-size: 20px;
+  color: #ffdde1;
+  animation: fadeIn 1.5s ease;
+  padding: 20px;
+  z-index: 2;
+}
+
+.second-page h1 {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+/* Efek hati */
+.heart {
+  position: absolute;
+  color: #ff6b81;
+  font-size: 20px;
+  animation: floatUp 3s linear forwards;
+  z-index: 5;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+}
